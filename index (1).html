@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17040d">
+<title>Maryam's Secret Love World ❤️</title>
+<style>
+:root{--pink:#ff5b91;--rose:#ff1f63;--gold:#ffd6a5;--ink:#17040d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% 15%,#5b102b 0,#260817 42%,#090309 100%);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#particles,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart-float{position:absolute;bottom:-40px;color:#ff6c9d;opacity:.0;animation:rise linear infinite;text-shadow:0 0 16px #ff2b70}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.65}85%{opacity:.55}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.wrap{position:relative;z-index:1;width:min(100% - 30px,760px);margin:auto;padding:28px 0 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.brand{letter-spacing:2px;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#ffc0d5}
+.music{border:1px solid #ff8bad66;background:#ffffff10;color:#ffe1eb;border-radius:30px;padding:10px 14px;font:12px Arial,sans-serif;backdrop-filter:blur(10px)}
+.screen{display:none;min-height:72vh;align-items:center;justify-content:center;text-align:center;animation:appear .8s ease both}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.panel{width:100%;padding:clamp(25px,6vw,54px) clamp(18px,5vw,48px);border:1px solid #ff9fbd55;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 20px 80px #0008,inset 0 0 45px #ff2d6b0c;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff09 48%,transparent 70%);transform:translateX(-100%);animation:shine 7s infinite}
+@keyframes shine{55%,100%{transform:translateX(100%)}}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#ffb2c9;margin:0 0 18px}
+h1{font-size:clamp(42px,10vw,78px);line-height:1.02;margin:8px 0 18px;color:#fff0f5;text-shadow:0 0 24px #ff3d7c99,0 4px 18px #000}
+h2{font-size:clamp(30px,7vw,48px);margin:10px 0 18px;color:#ffe6ee}
+p{color:#f8cbd9;line-height:1.75;font-size:clamp(15px,3.8vw,18px);max-width:570px;margin:12px auto}
+.name{color:#ff82aa;text-shadow:0 0 22px #ff2b70}
+.btnrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.btn{border:0;border-radius:30px;padding:14px 23px;color:#fff;background:linear-gradient(110deg,#ff286d,#a90d48);box-shadow:0 8px 25px #ff286d44;transition:.2s;min-height:48px}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.btn.secondary{background:#ffffff10;border:1px solid #ff8bad77;box-shadow:none;color:#ffe4ec}
+.big-heart{font-size:76px;display:inline-block;filter:drop-shadow(0 0 18px #ff2b70);animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.17)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.question{font-size:clamp(24px,6vw,36px);color:#fff;margin:22px auto;max-width:600px}
+.message{font-size:clamp(23px,5.5vw,34px);line-height:1.45;color:#fff0f5;min-height:130px;display:grid;place-items:center}
+.dots{display:flex;justify-content:center;gap:7px;margin:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff7ca5;opacity:.25}.dot.on{opacity:1;box-shadow:0 0 12px #ff4c86}
+.letter{background:#fff1f5;color:#5b102b;padding:25px;border-radius:12px;max-width:510px;margin:20px auto;box-shadow:0 12px 30px #0005;transform:rotate(-1deg);font-size:18px;line-height:1.8}
+.letter p{color:#6a1837}
+.game-heart{font-size:62px;border:0;background:none;filter:drop-shadow(0 0 12px #ff3475);animation:beat 1s infinite}
+#score{font:14px Arial,sans-serif;color:#ffc1d4}
+.rose{font-size:clamp(65px,18vw,110px);filter:drop-shadow(0 0 22px #ff3d75);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+.signature{font-style:italic;color:#ffb2ca;margin-top:25px}
+footer{text-align:center;color:#a66b81;font:11px Arial,sans-serif;letter-spacing:1px;margin-top:22px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#3a0a20;border:1px solid #ff80a7;color:#ffe7ef;padding:12px 18px;border-radius:24px;opacity:0;transition:.3s;z-index:5;text-align:center;width:max-content;max-width:90%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){.wrap{width:min(100% - 20px,760px);padding-top:16px}.topbar{margin-bottom:14px}.panel{border-radius:22px}.screen{min-height:76vh}}
+</style>
+</head>
+<body>
+<div id="particles"></div><div class="petals" id="petals"></div>
+<div class="wrap">
+  <header class="topbar"><div class="brand">✦ A little world for Maryam ✦</div><button class="music" id="musicBtn" aria-label="Toggle romantic music">♫ Play music</button></header>
+
+  <main>
+    <section class="screen active" id="s1"><div class="panel">
+      <div class="big-heart">❤️</div><p class="eyebrow">A little surprise, made with love</p>
+      <h1>Hey, <span class="name">Maryam</span>!</h1>
+      <p>Someone has a few things they have been wanting to tell you…</p>
+      <p style="font-size:13px;color:#d99aad">Take your time. Every click has a little more love inside.</p>
+      <div class="btnrow"><button class="btn" onclick="go(2)">Open my heart 💌</button></div>
+    </div></section>
+
+    <section class="screen" id="s2"><div class="panel">
+      <p class="eyebrow">First, a tiny question</p><div class="big-heart">💗</div>
+      <div class="question">Maryam, do you know how special you are?</div>
+      <div class="btnrow"><button class="btn" onclick="toast('I hope you know it every single day. ❤️');go(3)">I think so…</button><button class="btn secondary" onclick="toast('Then let me remind you! 🌹');go(3)">Tell me!</button></div>
+    </div></section>
+
+    <section class="screen" id="s3"><div class="panel">
+      <p class="eyebrow">A little truth</p><h2>Guess who's thinking of you?</h2>
+      <p>Hint: it's someone who smiles a little more whenever your name appears on their screen.</p>
+      <div class="btnrow"><button class="btn" onclick="go(4)">I have a guess… 😉</button></div>
+    </div></section>
+
+    <section class="screen" id="s4"><div class="panel">
+      <p class="eyebrow">A few words from the heart</p><h2>For you, <span class="name">Maryam</span> ❤️</h2>
+      <div class="message" id="loveMessage">You are my favourite notification.</div>
+      <div class="dots" id="dots"></div>
+      <div class="btnrow"><button class="btn" onclick="nextMessage()">Next sweet thing ✨</button></div>
+    </div></section>
+
+    <section class="screen" id="s5"><div class="panel">
+      <p class="eyebrow">A secret note</p><h2>A letter for you 💌</h2>
+      <div class="letter"><p>Dear Maryam,</p><p>Some people make ordinary moments feel beautiful. Your smile, your words, and simply being you can make a day brighter. I hope you never forget how deeply appreciated and special you are.</p><p>With lots of affection,</p><p><strong>Someone who cares about you ❤️</strong></p></div>
+      <div class="btnrow"><button class="btn" onclick="go(6)">There's one more surprise…</button></div>
+    </div></section>
+
+    <section class="screen" id="s6"><div class="panel">
+      <p class="eyebrow">A tiny game for you</p><h2>Catch 5 hearts! 💞</h2><p>Tap the floating heart five times to unlock your surprise.</p>
+      <p id="score">Hearts collected: 0 / 5</p>
+      <button class="game-heart" id="gameHeart" onclick="catchHeart()" aria-label="Catch the heart">💖</button>
+      <div class="btnrow"><button class="btn secondary" onclick="go(7)" id="skipGame">Skip to my surprise</button></div>
+    </div></section>
+
+    <section class="screen" id="s7"><div class="panel">
+      <p class="eyebrow">Just for you</p><div class="rose">💐</div><h2>A bouquet for <span class="name">Maryam</span></h2>
+      <p>Imagine these roses arriving with one simple message:</p>
+      <div class="message">You deserve all the softness, kindness and happiness this world can offer. 🌹</div>
+      <div class="btnrow"><button class="btn" onclick="go(8)">One last thing… ❤️</button></div>
+    </div></section>
+
+    <section class="screen" id="s8"><div class="panel">
+      <p class="eyebrow">From the bottom of my heart</p><div class="big-heart">❤️</div>
+      <h1 style="font-size:clamp(38px,9vw,66px)">I Love You,<br><span class="name">Maryam</span></h1>
+      <p id="finalText">I don't need a perfect world. I just need the chance to make beautiful memories with you. You bring warmth to my thoughts and a smile to my heart. You are precious to me, more than words can ever explain.</p>
+      <p>And if I had to choose again, I'd still choose you. ❤️</p>
+      <div class="btnrow"><button class="btn" onclick="celebrate()">Send a little more love ✨</button><button class="btn secondary" onclick="restart()">Replay our story ↻</button></div>
+      <div class="signature">Always with affection 🌹</div>
+    </div></section>
+  </main>
+  <footer>MADE WITH ❤️ • JUST FOR MARYAM</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(n){screens.forEach((s,i)=>s.classList.toggle('active',i===n-1));window.scrollTo({top:0,behavior:'smooth'});if(n===8)fireworks();}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+const messages=[
+  'You are my favourite notification. ❤️',
+  'Your smile could turn an ordinary day into a beautiful one. 😊',
+  'If happiness had a name, it would remind me of you. 💗',
+  'I hope life gives you as much joy as your presence brings me. 🌷',
+  'You make my world feel a little warmer and brighter. ✨',
+  'I Love You, Maryam — more with every passing day. ❤️'
+];let msgIndex=0;
+function typeMessage(text){const el=document.getElementById('loveMessage');el.textContent='';let i=0;const timer=setInterval(()=>{el.textContent+=text[i++]||'';if(i>text.length)clearInterval(timer)},35)}
+function nextMessage(){msgIndex=(msgIndex+1)%messages.length;typeMessage(messages[msgIndex]);document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===msgIndex))}
+document.getElementById('dots').innerHTML=messages.map((_,i)=>`<span class="dot ${i===0?'on':''}"></span>`).join('');
+let score=0;function catchHeart(){score++;document.getElementById('score').textContent=`Hearts collected: ${score} / 5`;const h=document.getElementById('gameHeart');h.style.transform=`translate(${Math.random()*80-40}px,${Math.random()*30-15}px) scale(${.8+Math.random()*.5})`;if(score>=5){h.textContent='💘';toast('You caught them all! Your surprise is ready.');setTimeout(()=>go(7),1000)}}
+function restart(){score=0;document.getElementById('score').textContent='Hearts collected: 0 / 5';document.getElementById('gameHeart').textContent='💖';msgIndex=0;typeMessage(messages[0]);go(1)}
+function celebrate(){fireworks();for(let i=0;i<18;i++)setTimeout(()=>makeHeart(true),i*90);toast('Sending you a sky full of love, Maryam! ❤️')}
+
+// Floating hearts and rose-petal-like hearts
+function makeHeart(burst=false){const e=document.createElement('span');e.className='heart-float';e.textContent=['♥','♡','💗','💕'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'%';e.style.fontSize=(12+Math.random()*23)+'px';e.style.animationDuration=(7+Math.random()*8)+'s';e.style.animationDelay=(burst?0:Math.random()*8)+'s';document.getElementById('particles').appendChild(e);setTimeout(()=>e.remove(),16000)}
+for(let i=0;i<22;i++)makeHeart();
+setInterval(()=>{if(document.querySelectorAll('.heart-float').length<30)makeHeart()},900);
+function fireworks(){for(let i=0;i<24;i++){const e=document.createElement('span');e.textContent=['✨','💖','🌹','💕'][i%4];e.style.position='fixed';e.style.left=(10+Math.random()*80)+'vw';e.style.top=(15+Math.random()*65)+'vh';e.style.fontSize=(18+Math.random()*22)+'px';e.style.pointerEvents='none';e.style.zIndex=4;e.style.transition='all 1.8s ease-out';document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform=`translate(${Math.random()*150-75}px,${Math.random()*-180-30}px) rotate(${Math.random()*180}deg)`;e.style.opacity='0'});setTimeout(()=>e.remove(),1900)}}
+
+// Original gentle ambient melody generated in-browser; no external audio files needed.
+let audioCtx=null,master=null,musicOn=false,musicTimer=null,noteStep=0;
+const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+function playNote(freq,when,duration,volume){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(volume,when+.08);gain.gain.exponentialRampToValueAtTime(.001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.05)}
+function musicLoop(){if(!musicOn)return;const t=audioCtx.currentTime;const melody=notes[noteStep%notes.length];playNote(melody,t,.8,.045);if(noteStep%2===0)playNote(melody/2,t,.95,.025);noteStep++;musicTimer=setTimeout(musicLoop,620)}
+async function toggleMusic(){const btn=document.getElementById('musicBtn');if(!musicOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=master||audioCtx.createGain();master.gain.value=.7;master.connect(audioCtx.destination);musicOn=true;btn.textContent='♫ Pause music';musicLoop()}catch(e){toast('Audio is not available in this browser.')}}else{musicOn=false;clearTimeout(musicTimer);btn.textContent='♫ Play music'}}
+document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+</script>
+</body>
+</html>
